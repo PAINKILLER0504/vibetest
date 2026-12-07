@@ -93,8 +93,9 @@ a {
 
 .hero {
   position: relative;
-  padding: clamp(84px, 13vh, 150px) 0 clamp(64px, 10vh, 110px);
+  padding: clamp(84px, 13vh, 150px) 24px clamp(64px, 10vh, 110px);
   overflow: hidden;
+  text-align: center;
 }
 
 .hero::before {
@@ -132,6 +133,12 @@ a {
   66% { transform: translate(-58%, -44%) scale(0.9) rotate(-12deg); }
 }
 
+.hero-inner {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
 .hero-kicker {
   position: relative;
   color: var(--muted);
@@ -144,40 +151,13 @@ a {
 
 .hero-title {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 10vw, 8.5rem);
-  line-height: 0.98;
+  font-size: clamp(2.4rem, 10vw, 7rem);
+  line-height: 1.05;
   letter-spacing: -0.02em;
+  font-weight: 700;
   margin: 0 0 26px;
-}
-
-.hero-title-en {
   color: var(--ink);
-  font-weight: 400;
   animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.12s;
-}
-
-.hero-title-en em {
-  font-style: italic;
-}
-
-.hero-title-zh {
-  font-weight: 900;
-  background: linear-gradient(100deg, #7c3aed 0%, #f97316 55%, #f43f5e 100%);
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.2s,
-    hero-grad 7s ease-in-out 0.8s infinite;
-}
-
-@keyframes hero-grad {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
 }
 
 .hero-tagline {
@@ -192,7 +172,7 @@ a {
   position: relative;
   color: var(--muted);
   max-width: 36em;
-  margin: 0 0 36px;
+  margin: 0 auto 36px;
   font-size: 1.05rem;
   animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.42s;
 }
@@ -202,6 +182,7 @@ a {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  justify-content: center;
   animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.52s;
 }
 
