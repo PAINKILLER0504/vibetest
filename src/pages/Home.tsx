@@ -4,16 +4,14 @@ import WorksGallery from '../components/WorksGallery'
 import ToolsGrid from '../components/ToolsGrid'
 import { works } from '../data/works'
 import { SITE } from '../data/site'
-
-const scrollTo = (id: string) =>
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+import { scrollToSection } from '../utils/scroll'
 
 export default function Home() {
   const location = useLocation()
 
   useEffect(() => {
     const target = (location.state as { scrollTo?: string } | null)?.scrollTo
-    if (target) setTimeout(() => scrollTo(target), 60)
+    if (target) setTimeout(() => scrollToSection(target), 60)
   }, [location])
 
   useEffect(() => {
@@ -52,9 +50,9 @@ export default function Home() {
           <h1 className="hero-title">{SITE.title}</h1>
           <p className="hero-intro">{SITE.intro}</p>
           <div className="hero-actions">
-            <button type="button" className="btn btn-primary" onClick={() => scrollTo('works')}>看作品</button>
-            <button type="button" className="btn" onClick={() => scrollTo('tools')}>找工具</button>
-            <button type="button" className="btn" onClick={() => scrollTo('contact')}>联系我</button>
+            <button type="button" className="btn btn-primary" onClick={() => scrollToSection('works')}>看作品</button>
+            <button type="button" className="btn" onClick={() => scrollToSection('tools')}>找工具</button>
+            <button type="button" className="btn" onClick={() => scrollToSection('contact')}>联系我</button>
           </div>
         </div>
       </section>

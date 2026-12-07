@@ -2,6 +2,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   margin: 0;
@@ -256,6 +260,7 @@ a {
 
 .section {
   padding: 48px 0;
+  scroll-margin-top: 84px;
 }
 
 .section-head {

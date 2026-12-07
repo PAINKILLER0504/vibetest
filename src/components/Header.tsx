@@ -1,18 +1,17 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { scrollToSection, scrollToTop } from '../utils/scroll'
 
 export default function Header() {
   const navigate = useNavigate()
   const location = useLocation()
 
   const goTop = () => {
-    if (location.pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (location.pathname === '/') scrollToTop()
     else navigate('/')
   }
 
   const goSection = (id: string) => {
-    const scroll = () =>
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 60)
-    if (location.pathname === '/') scroll()
+    if (location.pathname === '/') scrollToSection(id)
     else navigate('/', { state: { scrollTo: id } })
   }
 
