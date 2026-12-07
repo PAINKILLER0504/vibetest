@@ -43,13 +43,13 @@ export default function Home() {
   return (
     <>
       <section className="hero" id="top">
+        <div className="hero-blob-static" aria-hidden="true" />
         <div className="hero-blob-wrap" aria-hidden="true">
           <div className="hero-blob" />
         </div>
         <div className="hero-inner">
           <p className="hero-kicker">{SITE.kicker}</p>
           <h1 className="hero-title">{SITE.title}</h1>
-          <p className="hero-tagline">{SITE.tagline}</p>
           <p className="hero-intro">{SITE.intro}</p>
           <div className="hero-actions">
             <button type="button" className="btn btn-primary" onClick={() => scrollTo('works')}>看作品</button>
