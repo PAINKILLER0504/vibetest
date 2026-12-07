@@ -18,7 +18,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <Link to="/" className="logo" onClick={goTop}>
-        <span className="logo-mark"><i /><i /><i /></span>
+        <span className="logo-mark" aria-hidden="true" />
         <span className="logo-text">Vibe Coding 试验田</span>
       </Link>
       <nav className="nav">

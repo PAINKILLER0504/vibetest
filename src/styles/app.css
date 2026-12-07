@@ -52,24 +52,12 @@ a {
 }
 
 .logo-mark {
-  display: flex;
-  gap: 3px;
-}
-
-.logo-mark i {
-  width: 11px;
-  height: 11px;
-  display: block;
-  background: var(--red);
-  font-style: normal;
-}
-
-.logo-mark i:nth-child(2) {
-  background: var(--blue);
-}
-
-.logo-mark i:nth-child(3) {
-  background: var(--yellow);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #7c3aed 0%, #f97316 60%, rgba(249, 115, 22, 0) 100%);
+  opacity: 0.9;
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.32);
 }
 
 .nav {
