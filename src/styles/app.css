@@ -52,12 +52,12 @@ a {
 }
 
 .logo-mark {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 32%, #7c3aed 0%, #f97316 60%, rgba(249, 115, 22, 0) 100%);
-  opacity: 0.9;
-  box-shadow: 0 0 14px rgba(124, 58, 237, 0.32);
+  background: radial-gradient(circle at 35% 35%, #7c3aed 0%, #f97316 62%, rgba(249, 115, 22, 0) 100%);
+  filter: blur(4px) saturate(150%);
+  opacity: 0.85;
 }
 
 .nav {
