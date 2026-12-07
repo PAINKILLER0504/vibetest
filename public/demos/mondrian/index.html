@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mondrian · 蒙德里安生成式构图</title>
+<style>
+  :root{
+    --black:#111214;
+    --paper:#f6f4ef;
+    --red:#c62828;
+    --blue:#1e3a8a;
+    --yellow:#f2c94c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--paper);
+    font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--black);
+    display:flex;flex-direction:column;height:100vh;overflow:hidden;
+  }
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 26px;gap:16px;flex:0 0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{display:flex;gap:3px}
+  .mark span{width:11px;height:11px;background:var(--red);display:block}
+  .mark span:nth-child(2){background:var(--blue)}
+  .mark span:nth-child(3){background:var(--yellow)}
+  .brand h1{font-size:17px;letter-spacing:.14em;font-weight:700;margin:0;text-transform:uppercase}
+  header button{
+    font:inherit;font-size:13px;letter-spacing:.04em;padding:9px 18px;cursor:pointer;
+    background:var(--black);color:#fff;border:0;border-radius:999px;
+    transition:transform .12s ease,opacity .12s ease;
+  }
+  header button:hover{transform:translateY(-1px);opacity:.9}
+  header button:active{transform:translateY(0)}
+  #stage{flex:1;display:flex;align-items:center;justify-content:center;padding:0 24px 26px;min-height:0}
+  #art{
+    position:relative;background:var(--black);
+    box-shadow:0 40px 90px rgba(17,18,20,.22);
+    flex:0 0 auto;overflow:hidden;
+  }
+  #grid{position:absolute;background:#fff;overflow:hidden}
+  #grid .line{position:absolute;background:var(--black)}
+  #grid .cell{position:absolute;animation:pop .5s cubic-bezier(.2,.7,.2,1) backwards}
+  @keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+  .hint{
+    position:fixed;left:50%;bottom:13px;transform:translateX(-50%);
+    font-size:12px;letter-spacing:.05em;color:rgba(17,18,20,.42);white-space:nowrap;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="mark"><span></span><span></span><span></span></div>
+      <h1>Mondrian</h1>
+    </div>
+    <button id="regen" type="button">重新生成 ↻</button>
+  </header>
+
+  <div id="stage"><div id="art"><div id="grid"></div></div></div>
+  <div class="hint">点击画面或按空格重新生成 · De Stijl 生成式构图</div>
+
+  <script>
+    (function () {
+      var art = document.getElementById('art');
+      var grid = document.getElementById('grid');
+      var regen = document.getElementById('regen');
+
+      var COLORS = { red: '#c62828', blue: '#1e3a8a', yellow: '#f2c94c' };
+
+      var S = 400, FRAME = 14, LINE = 8, MIN = 44, DEPTH = 7;
+
+      function computeSize() {
+        S = Math.max(260, Math.min(
+          Math.floor(window.innerWidth - 56),
+          Math.floor(window.innerHeight - 150)
+        ));
+        FRAME = Math.round(S * 0.018);
+        LINE = Math.max(5, Math.round(S * 0.011));
+        MIN = Math.max(30, Math.round(S * 0.058));
+      }
+
+      function compose() {
+        var inner = S - FRAME * 2;
+        var cells = [], lines = [];
+        function split(x, y, w, h, depth) {
+          if (depth >= DEPTH || w < MIN * 2 || h < MIN * 2) {
+            cells.push({ x: x, y: y, w: w, h: h });
+            return;
+          }
+          var vertical = Math.random() < 0.55;
+          var span = vertical ? h : w;
+          var maxCut = span - MIN;
+          if (maxCut <= MIN) { cells.push({ x: x, y: y, w: w, h: h }); return; }
+          // bias the cut toward the middle (28%–72%) to avoid slivers
+          var cut = MIN + (0.28 + Math.random() * 0.44) * (maxCut - MIN);
+          if (vertical) {
+            lines.push([x + cut, y, x + cut, y + h]);   // vertical line
+            split(x, y, cut, h, depth + 1);
+            split(x + cut, y, w - cut, h, depth + 1);
+          } else {
+            lines.push([x, y + cut, x + w, y + cut]);   // horizontal line
+            split(x, y, w, cut, depth + 1);
+            split(x, y + cut, w, h - cut, depth + 1);
+          }
+        }
+        split(0, 0, inner, inner, 0);
+        return { cells: cells, lines: lines };
+      }
+
+      // returns an array aligned with `cells`; each entry is 'red' | 'blue' | 'yellow' | null
+      function colorize(cells) {
+        var n = cells.length;
+        var colors = new Array(n).fill(null);
+        var order = Array.from({ length: n }, function (_, i) { return i; })
+          .sort(function () { return Math.random() - 0.5; });
+        var target = Math.max(3, Math.round(n * (0.24 + Math.random() * 0.14)));
+        var colored = order.slice(0, Math.min(target, n));
+        var bag = ['red', 'red', 'blue', 'yellow'];
+        colored.forEach(function (i) {
+          colors[i] = bag[Math.floor(Math.random() * bag.length)];
+        });
+        // guarantee the three primaries show up
+        if (colored.length >= 3) {
+          ['red', 'blue', 'yellow'].forEach(function (color, k) {
+            colors[colored[k]] = color;
+          });
+        }
+        return colors;
+      }
+
+      function render() {
+        computeSize();
+        art.style.width = S + 'px';
+        art.style.height = S + 'px';
+        grid.style.left = FRAME + 'px';
+        grid.style.top = FRAME + 'px';
+        grid.style.width = (S - FRAME * 2) + 'px';
+        grid.style.height = (S - FRAME * 2) + 'px';
+        grid.innerHTML = '';
+
+        var composed = compose();
+        var colors = colorize(composed.cells);
+
+        composed.cells.forEach(function (c, i) {
+          var color = colors[i];
+          if (!color) return;
+          var el = document.createElement('div');
+          el.className = 'cell';
+          el.style.left = c.x + 'px';
+          el.style.top = c.y + 'px';
+          el.style.width = c.w + 'px';
+          el.style.height = c.h + 'px';
+          el.style.background = COLORS[color];
+          el.style.animationDelay = (i * 10) + 'ms';
+          grid.appendChild(el);
+        });
+
+        composed.lines.forEach(function (l) {
+          var el = document.createElement('div');
+          el.className = 'line';
+          if (l[0] === l[2]) {          // vertical
+            el.style.left = (l[0] - LINE / 2) + 'px';
+            el.style.top = l[1] + 'px';
+            el.style.width = LINE + 'px';
+            el.style.height = (l[3] - l[1]) + 'px';
+          } else {                      // horizontal
+            el.style.left = l[0] + 'px';
+            el.style.top = (l[1] - LINE / 2) + 'px';
+            el.style.height = LINE + 'px';
+            el.style.width = (l[2] - l[0]) + 'px';
+          }
+          grid.appendChild(el);
+        });
+      }
+
+      regen.addEventListener('click', render);
+      art.addEventListener('click', render);
+      window.addEventListener('resize', render);
+      document.addEventListener('keydown', function (e) {
+        if (e.code === 'Space') { e.preventDefault(); render(); }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
