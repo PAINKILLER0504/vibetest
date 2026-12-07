@@ -17,30 +17,25 @@ export default function Home() {
   }, [location])
 
   useEffect(() => {
-    const hero = document.getElementById('top')
     const wrap = document.querySelector<HTMLElement>('.hero-blob-wrap')
-    if (!hero || !wrap) return
+    if (!wrap) return
     let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0
     const onMove = (e: MouseEvent) => {
-      const r = hero.getBoundingClientRect()
-      const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2)
-      const ny = (e.clientY - (r.top + r.height / 2)) / (r.height / 2)
-      tx = nx * 60
-      ty = ny * 60
+      const nx = (e.clientX / window.innerWidth) * 2 - 1
+      const ny = (e.clientY / window.innerHeight) * 2 - 1
+      tx = nx * 110
+      ty = ny * 110
     }
-    const onLeave = () => { tx = 0; ty = 0 }
     const loop = () => {
-      cx += (tx - cx) * 0.08
-      cy += (ty - cy) * 0.08
-      wrap.style.transform = `translate(calc(-50% + ${cx.toFixed(2)}px), calc(-50% + ${cy.toFixed(2)}px))`
+      cx += (tx - cx) * 0.14
+      cy += (ty - cy) * 0.14
+      wrap.style.transform = `translate(calc(-50% + ${cx.toFixed(1)}px), calc(-50% + ${cy.toFixed(1)}px))`
       raf = requestAnimationFrame(loop)
     }
-    hero.addEventListener('mousemove', onMove)
-    hero.addEventListener('mouseleave', onLeave)
+    window.addEventListener('mousemove', onMove)
     raf = requestAnimationFrame(loop)
     return () => {
-      hero.removeEventListener('mousemove', onMove)
-      hero.removeEventListener('mouseleave', onLeave)
+      window.removeEventListener('mousemove', onMove)
       cancelAnimationFrame(raf)
     }
   }, [])

@@ -100,7 +100,6 @@ a {
 .hero {
   position: relative;
   padding: clamp(84px, 13vh, 150px) 24px clamp(64px, 10vh, 110px);
-  overflow: hidden;
   text-align: center;
 }
 
@@ -118,16 +117,7 @@ a {
   pointer-events: none;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 140px;
-  background: linear-gradient(to bottom, transparent, var(--bg));
-  pointer-events: none;
-}
+
 
 .hero-blob-wrap {
   position: absolute;
