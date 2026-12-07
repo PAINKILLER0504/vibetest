@@ -1,39 +1,30 @@
-import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import type { Work } from '../types'
-import DemoModal from './DemoModal'
+
+const base = import.meta.env.BASE_URL
 
 export default function WorksGallery({ works }: { works: Work[] }) {
-  const [active, setActive] = useState<Work | null>(null)
-
   if (works.length === 0) {
     return (
       <div className="works-empty">
-        <p>作品模块留空 —— 后续每个网页做好后会嵌入到这里。</p>
+        <p>还没种下第一格 —— 作品会陆续长出来。</p>
       </div>
     )
   }
 
   return (
-    <>
-      <div className="works-grid">
-        {works.map((w) => (
-          <button
-            key={w.slug}
-            type="button"
-            className="work-card"
-            onClick={() => setActive(w)}
-          >
-            {w.cover ? (
-              <img className="work-cover" src={w.cover} alt={w.title} />
-            ) : (
-              <div className="work-cover-fallback" />
-            )}
-            <span className="work-title">{w.title}</span>
-            <span className="work-category">{w.category}</span>
-          </button>
-        ))}
-      </div>
-      {active && <DemoModal work={active} onClose={() => setActive(null)} />}
-    </>
+    <div className="works-grid">
+      {works.map((w) => (
+        <Link key={w.slug} to={`/works/${w.slug}`} className="work-card">
+          {w.cover ? (
+            <img className="work-cover" src={`${base}${w.cover}`} alt={w.title} loading="lazy" />
+          ) : (
+            <div className="work-cover-fallback" />
+          )}
+          <span className="work-title">{w.title}</span>
+          <span className="work-category">{w.category}</span>
+        </Link>
+      ))}
+    </div>
   )
 }

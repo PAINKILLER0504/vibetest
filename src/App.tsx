@@ -1,24 +1,19 @@
-import WorksGallery from './components/WorksGallery'
-import { works } from './data/works'
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Home from './pages/Home'
+import WorkDetail from './pages/WorkDetail'
 
 export default function App() {
   return (
-    <div className="site">
-      <header className="hero">
-        <h1>Vibe Coding 作品集</h1>
-        <p>用 DeepSeek Harness + AI 打造的独立网页作品合集。</p>
-      </header>
-
-      <main>
-        <section className="works" id="works">
-          <h2>Vibe Coding 网页作品</h2>
-          <WorksGallery works={works} />
-        </section>
-      </main>
-
-      <footer className="footer">
-        Powered by React + Vite · DeepSeek Harness
-      </footer>
-    </div>
+    <HashRouter>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/works/:slug" element={<WorkDetail />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+      <Footer />
+    </HashRouter>
   )
 }

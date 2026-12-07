@@ -8,3 +8,10 @@ export interface Work {
   cover?: string
   tags: string[]
 }
+
+export interface Tool {
+  name: string
+  description: string
+  href: string
+  category: string
+}
