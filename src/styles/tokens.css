@@ -9,9 +9,10 @@
   --red: #c62828;
   --blue: #1e3a8a;
   --yellow: #f2c94c;
-  --glass: rgba(255, 255, 255, 0.5);
-  --glass-border: rgba(255, 255, 255, 0.65);
-  --glass-inner: rgba(255, 255, 255, 0.7);
+  --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.24));
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-inner: rgba(255, 255, 255, 0.9);
+  --glass-rim: rgba(255, 255, 255, 0.32);
 
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -35,8 +36,9 @@
     --muted: oklch(0.66 0.01 255);
     --line: oklch(0.28 0.01 255);
     --accent: oklch(0.72 0.13 255);
-    --glass: rgba(28, 30, 40, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.12);
-    --glass-inner: rgba(255, 255, 255, 0.08);
+    --glass: linear-gradient(135deg, rgba(58, 62, 76, 0.55), rgba(24, 26, 34, 0.32));
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-inner: rgba(255, 255, 255, 0.2);
+    --glass-rim: rgba(255, 255, 255, 0.07);
   }
 }
