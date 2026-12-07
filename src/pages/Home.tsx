@@ -19,8 +19,12 @@ export default function Home() {
   return (
     <main className="home">
       <section className="hero" id="top">
+        <div className="hero-blob" aria-hidden="true" />
         <p className="hero-kicker">{SITE.kicker}</p>
-        <h1>{SITE.title}</h1>
+        <h1 className="hero-title">
+          <span className="hero-title-en">Vibe <em>Coding</em></span>
+          <span className="hero-title-zh">试验田</span>
+        </h1>
         <p className="hero-tagline">{SITE.tagline}</p>
         <p className="hero-intro">{SITE.intro}</p>
         <div className="hero-actions">
